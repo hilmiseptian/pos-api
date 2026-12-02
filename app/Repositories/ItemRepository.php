@@ -45,7 +45,7 @@ class ItemRepository
 
   private function withBranchStock(): Builder
   {
-    $query = Item::query()->with('category')->select('items.*');
+    $query = Item::query()->with(['category', 'subCategory.category'])->select('items.*');
     $branchId = auth()->user()?->primaryBranch()?->id;
 
     if (!$branchId) {

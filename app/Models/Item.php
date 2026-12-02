@@ -13,6 +13,7 @@ class Item extends Model
   protected $fillable = [
     'company_id',
     'category_id',
+    'sub_category_id',
     'name',
     'sku',
     'description',
@@ -37,5 +38,10 @@ class Item extends Model
   public function category()
   {
     return $this->belongsTo(Category::class);
+  }
+
+  public function subCategory()
+  {
+    return $this->belongsTo(SubCategory::class, 'sub_category_id');
   }
 }

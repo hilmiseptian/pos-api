@@ -22,8 +22,12 @@ class ItemResource extends JsonResource
             'is_active'     => $this->is_active,
             'company_id'    => $this->company_id,
             'category_id'   => $this->category_id,
+            'sub_category_id' => $this->sub_category_id,
             'category'      => new CategoryResource(
                 $this->whenLoaded('category')
+            ),
+            'sub_category' => new SubCategoryResource(
+                $this->whenLoaded('subCategory')
             ),
             'created_at'    => $this->created_at,
         ];

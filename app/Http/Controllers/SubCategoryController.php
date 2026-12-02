@@ -58,10 +58,20 @@ class SubCategoryController extends Controller
     public function update(Request $request, int $id)
     {
         $data = $request->validate([
-            'category_id' => 'required|exists:categories,id',
+            'category_id' => [
+                'required',
+                Rule::exists('categories', 'id')->where('company_id', auth()->user()->company_id),
+            ],
             'name'        => 'required|string|max:255',
             'is_active'   => 'boolean',
         ]);
+
+        $subcategory = $this->categoryService->detail($id);
+        if ((int) $subcategory->category_id !== (int) $data['category_id'] && $subcategory->items()->exists()) {
+            return response()->json([
+                'message' => 'A subcategory assigned to items cannot be moved to another category.',
+            ], 422);
+        }
 
         $subCategory = $this->categoryService->update($id, $data);
 
