@@ -35,21 +35,12 @@ class PermissionSeeder extends Seeder
 
         // ── Categories ─────────────────────────────────────────────────────
         ['module' => 'categories', 'slug' => 'categories.view',   'name' => 'View Categories'],
-        ['module' => 'categories', 'slug' => 'categories.create', 'name' => 'Create Categories'],
-        ['module' => 'categories', 'slug' => 'categories.edit',   'name' => 'Edit Categories'],
-        ['module' => 'categories', 'slug' => 'categories.delete', 'name' => 'Delete Categories'],
 
         // ── Sub Categories ─────────────────────────────────────────────────
         ['module' => 'subcategories', 'slug' => 'subcategories.view',   'name' => 'View Sub Categories'],
-        ['module' => 'subcategories', 'slug' => 'subcategories.create', 'name' => 'Create Sub Categories'],
-        ['module' => 'subcategories', 'slug' => 'subcategories.edit',   'name' => 'Edit Sub Categories'],
-        ['module' => 'subcategories', 'slug' => 'subcategories.delete', 'name' => 'Delete Sub Categories'],
 
         // ── Branches ───────────────────────────────────────────────────────
         ['module' => 'branches', 'slug' => 'branches.view',   'name' => 'View Branches'],
-        ['module' => 'branches', 'slug' => 'branches.create', 'name' => 'Create Branches'],
-        ['module' => 'branches', 'slug' => 'branches.edit',   'name' => 'Edit Branches'],
-        ['module' => 'branches', 'slug' => 'branches.delete', 'name' => 'Delete Branches'],
 
         // ── Companies ──────────────────────────────────────────────────────
         // company permission just for superadmin at DatabaseSeeder

@@ -11,30 +11,8 @@ class SubCategoryRepository
     return SubCategory::with('category')->paginate($perPage);
   }
 
-  public function getAll()
-  {
-    return SubCategory::get();
-  }
-
   public function findById(int $id)
   {
     return SubCategory::with('category')->findOrFail($id);
-  }
-
-  public function create(array $data)
-  {
-    return SubCategory::create($data);
-  }
-
-  public function update(int $id, array $data)
-  {
-    $category = $this->findById($id);
-    $category->update($data);
-    return $category;
-  }
-
-  public function delete(SubCategory $subCategory): bool
-  {
-    return $subCategory->delete();
   }
 }

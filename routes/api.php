@@ -99,17 +99,11 @@ Route::middleware('auth:sanctum')->group(function () {
     // ── Categories ─────────────────────────────────────────────────────────
     Route::get('/categories/all', [CategoryController::class, 'all']);
     Route::get('/categories',         [CategoryController::class, 'index'])->middleware('permission:categories.view');
-    Route::post('/categories',        [CategoryController::class, 'store'])->middleware('permission:categories.create');
     Route::get('/categories/{id}',    [CategoryController::class, 'show'])->middleware('permission:categories.view');
-    Route::put('/categories/{id}',    [CategoryController::class, 'update'])->middleware('permission:categories.edit');
-    Route::delete('/categories/{id}', [CategoryController::class, 'destroy'])->middleware('permission:categories.delete');
 
     // ── Sub Categories ─────────────────────────────────────────────────────
     Route::get('/subcategories',         [SubCategoryController::class, 'index'])->middleware('permission:subcategories.view');
-    Route::post('/subcategories',        [SubCategoryController::class, 'store'])->middleware('permission:subcategories.create');
     Route::get('/subcategories/{id}',    [SubCategoryController::class, 'show'])->middleware('permission:subcategories.view');
-    Route::put('/subcategories/{id}',    [SubCategoryController::class, 'update'])->middleware('permission:subcategories.edit');
-    Route::delete('/subcategories/{id}', [SubCategoryController::class, 'destroy'])->middleware('permission:subcategories.delete');
 
     // ── Companies ──────────────────────────────────────────────────────────
     Route::get('/companies',         [CompanyController::class, 'index'])->middleware('permission:companies.view');
@@ -120,10 +114,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // ── Branches ───────────────────────────────────────────────────────────
     Route::get('/branches',         [BranchController::class, 'index'])->middleware('permission:branches.view');
-    Route::post('/branches',        [BranchController::class, 'store'])->middleware('permission:branches.create');
     Route::get('/branches/{id}',    [BranchController::class, 'show'])->middleware('permission:branches.view');
-    Route::put('/branches/{id}',    [BranchController::class, 'update'])->middleware('permission:branches.edit');
-    Route::delete('/branches/{id}', [BranchController::class, 'destroy'])->middleware('permission:branches.delete');
 
     // ── Employees ──────────────────────────────────────────────────────────
     Route::apiResource('employees', EmployeeController::class);
